@@ -237,6 +237,207 @@
             transform: scale(0.96);
         }
 
+        /* --- Selección de Método de Pago --- */
+        .payment-selection {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .payment-option {
+            flex: 1;
+            border: 1.5px solid var(--separator); /* Slightly thicker border for better definition */
+            border-radius: 12px;
+            padding: 14px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            font-weight: 500;
+            position: relative;
+            background: #FFFFFF;
+        }
+
+        .payment-option:hover {
+            border-color: var(--text-tertiary);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .payment-option.selected {
+            border-color: var(--blue-action);
+            background-color: rgba(0, 122, 255, 0.04);
+            color: var(--blue-action);
+            box-shadow: 0 0 0 1px var(--blue-action); /* Subtle ring effect */
+        }
+
+        .radio-circle {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--separator);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            background: #FFF;
+        }
+
+        .payment-option.selected .radio-circle {
+            border-color: var(--blue-action);
+            background: var(--blue-action);
+        }
+
+        .radio-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s;
+        }
+
+        .payment-option.selected .radio-dot {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- Formulario de Tarjeta --- */
+        .card-form {
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .card-form input {
+            width: 100%;
+            padding: 14px; /* Increased padding for better touch target and breathing room */
+            font-size: 16px; /* Slightly larger for readability */
+            border: 1px solid var(--separator);
+            border-radius: 10px;
+            background-color: #FAFAFC;
+            color: var(--text-primary);
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            font-family: inherit;
+        }
+
+        /* Input con icono a la izquierda (Tarjeta) */
+        .input-wrapper svg.icon-input:first-child {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+
+        .input-wrapper svg.icon-input:first-child + input {
+            padding-left: 40px;
+        }
+
+        /* Input con icono a la derecha (CVC) */
+        .input-wrapper svg.icon-cvc {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+
+        /* Soporte para padding derecho usando has selector */
+        .input-wrapper:has(.icon-cvc) input {
+             padding-right: 40px;
+        }
+        /* Fallback simple si no soporta :has (aunque la mayoría sí) */
+        .input-wrapper input[placeholder="123"] {
+            padding-right: 40px;
+        }
+
+        .card-form input:focus {
+            border-color: var(--blue-action);
+            background-color: var(--surface-primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+        }
+
+        .card-form input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Trust Badges and Footer */
+        .card-brands {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .input-wrapper:has(.card-brands) input {
+            padding-right: 80px;
+        }
+
+        /* Fallback for input padding if :has not supported */
+        .input-wrapper input[placeholder*="0000"] {
+            padding-right: 80px;
+        }
+
+        .brand-logo {
+            height: 20px;
+            width: auto;
+        }
+
+        .footer-security {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-tertiary);
+            font-size: 11px;
+        }
+
+        .footer-security svg {
+            width: 12px;
+            height: 12px;
+        }
+
         .btn-checkout svg {
             width: 18px;
             height: 18px;
@@ -279,6 +480,54 @@
             </div>
         </div>
 
+        <!-- Payment Selection -->
+        <div class="payment-selection">
+            <div class="payment-option selected">
+                <div class="radio-circle">
+                    <div class="radio-dot"></div>
+                </div>
+                <span>Tarjeta de Crédito/Débito</span>
+            </div>
+            <div class="payment-option">
+                <div class="radio-circle"></div>
+                <span>Transferencia PSE</span>
+            </div>
+        </div>
+
+        <!-- Card Form -->
+        <div class="card-form">
+            <div class="form-group">
+                <label>Número de Tarjeta</label>
+                <div class="input-wrapper">
+                    <svg class="icon-input" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    <input type="text" placeholder="0000 0000 0000 0000">
+                    <div class="card-brands">
+                        <!-- Visa Modern Logo -->
+                        <svg class="brand-logo" viewBox="0 0 48 16" xmlns="http://www.w3.org/2000/svg"><path fill="#1434CB" d="M18.8 0L12.5 15.7h6.2L25 0h-6.2zM30.6 0h-4.4l-3 11.2c-.3 1.1-1.3 1.9-2.5 1.9h-4l6.4-15.7h6.8c1.6 0 2.9 1 3.4 2.4l2.9 13.3h-4.4L30.6 0zM48 0h-6.2c-1.8 0-3.3 1-4 2.6L31 15.7h6.6l.9-2.5h8.1l.8 2.5H54L48 0zm-8.8 10l2.3-6.4 1.4 6.4h-3.7zM6.6 0C2.9 0 .4 1.9.4 4.3c0 4.1 5.7 4.3 5.7 6.4 0 .9-.8 1.4-2.5 1.4-1.8 0-3.7-.6-4.9-1.4L-.9 14C1.3 15.1 4.1 16 6.3 16c4.1 0 6.6-2 6.6-5.1 0-4.6-6.4-4.8-6.4-6.8 0-.7.8-1.2 2.3-1.2 1.5 0 2.7.4 3.9.9L14.2 1C12.1.3 9.3 0 6.6 0z"/></svg>
+                        <!-- Mastercard -->
+                        <svg class="brand-logo" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg"><circle fill="#EB001B" cx="12" cy="12" r="7"/><circle fill="#F79E1B" cx="24" cy="12" r="7"/><path fill="#FF5F00" d="M18 16.845A6.98 6.98 0 0 1 15.554 12c0-1.807.693-3.453 1.832-4.685.064-.069.127-.137.192-.204l.056-.056A6.98 6.98 0 0 1 20.446 12a6.98 6.98 0 0 1-2.446 4.845z"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Expiración</label>
+                    <input type="text" placeholder="MM/AA">
+                </div>
+                <div class="form-group">
+                    <label>CVC</label>
+                    <div class="input-wrapper">
+                        <input type="text" placeholder="123">
+                        <svg class="icon-input icon-cvc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nombre del Titular</label>
+                <input type="text" placeholder="Como aparece en la tarjeta">
+            </div>
+        </div>
+
         <div class="fine-print">
             <svg class="fine-print-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
             <div class="fine-print-text">
@@ -291,6 +540,11 @@
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
             Pagar $1.329.000 de forma segura
         </button>
+
+        <div class="footer-security">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Pagos procesados de forma segura con encriptación de 256-bits.</span>
+        </div>
 
     </div>
 
