@@ -3,294 +3,342 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout Seguro</title>
+    <title>Tu Carrito - Hostinger Style</title>
     <style>
         :root {
-            /* Paleta exacta del sistema iOS/macOS */
-            --bg-body: #F2F2F7;
-            --surface-primary: #FFFFFF;
-            --text-primary: #1C1C1E;
-            --text-secondary: #8E8E93;
-            --text-tertiary: #C7C7CC;
-            --separator: rgba(60, 60, 67, 0.12);
-            --blue-action: #007AFF;
-            --blue-action-pressed: #0056b3;
-            --green-success: #34C759;
-            --red-destructive: #FF3B30;
-            --orange-warning: #FF9500;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            --bg-color: #F4F5F7;
+            --card-bg: #FFFFFF;
+            --text-primary: #2F1C6A;
+            --text-secondary: #727586;
+            --green-badge: #00B090;
+            --green-bg: #E5F9F6;
+            --purple-btn: #673DE6;
+            --purple-btn-hover: #5025D1;
+            --border-color: #E0E0E0;
+            --bonus-bg: #F4F5F7;
+            --warning-bg: #FFF4E5;
+            --warning-text: #663C00;
+            --warning-border: #FFDCA8;
         }
 
         body {
-            background-color: var(--bg-body);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
             min-height: 100vh;
-            /* Tipografía nativa del sistema operativo */
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
             color: var(--text-primary);
         }
 
-        .checkout-modal {
-            background: var(--surface-primary);
+        .container {
             width: 100%;
-            max-width: 390px; /* Ancho estándar de un iPhone Pro */
-            border-radius: 24px;
-            /* Sombra multicapa estilo Stripe/Apple */
-            box-shadow: 
-                0 0 0 1px rgba(0,0,0,0.02),
-                0 10px 20px -5px rgba(0,0,0,0.05),
-                0 25px 35px -10px rgba(0,0,0,0.04);
-            padding: 32px 24px 24px 24px;
-            margin: 20px;
-            position: relative;
-        }
-
-        /* --- Cabecera del Comercio --- */
-        .merchant-header {
+            max-width: 480px;
+            padding: 20px;
+            box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            margin-bottom: 24px;
         }
 
-        .merchant-avatar {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, #1C1C1E 0%, #3A3A3C 100%);
-            border-radius: 12px;
+        header {
             display: flex;
-            justify-content: center;
             align-items: center;
-            color: white;
-            margin-bottom: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        .merchant-avatar svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        .merchant-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-primary);
-            letter-spacing: -0.01em;
-        }
-
-        .invoice-ref {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-
-        /* --- Sección del Monto --- */
-        .amount-display {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .amount-currency {
-            font-size: 28px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            vertical-align: super;
-            margin-right: 2px;
-        }
-
-        .amount-value {
-            font-size: 52px;
-            font-weight: 600;
-            letter-spacing: -0.03em;
-            color: var(--text-primary);
-            line-height: 1;
-        }
-
-        .amount-label {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            margin-top: 8px;
-        }
-
-        /* --- Recibo / Detalles --- */
-        .receipt-section {
-            background-color: #FAFAFC;
-            border-radius: 16px;
-            padding: 16px;
             margin-bottom: 24px;
-            border: 1px solid var(--separator);
+            margin-top: 10px;
         }
 
-        .line-item {
+        .logo {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 1px;
+            color: #2F1C6A;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            margin-top: 0;
+            color: var(--text-primary);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 16px;
+            border: 1px solid #E4E5E7;
+        }
+
+        .product-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .period-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .dropdown {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 12px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 0;
-            font-size: 14px;
+            margin-bottom: 24px;
+            cursor: pointer;
+            background: #fff;
+            transition: border-color 0.2s;
         }
 
-        .line-item:not(:last-child) {
-            border-bottom: 1px solid var(--separator);
+        .dropdown:hover {
+            border-color: var(--text-secondary);
         }
 
-        .item-label {
-            color: var(--text-secondary);
-            font-weight: 400;
-            flex: 1;
-            padding-right: 12px;
-        }
-
-        .item-value {
+        .dropdown-text {
+            font-size: 16px;
             color: var(--text-primary);
-            font-weight: 500;
-            text-align: right;
         }
 
-        /* Badges y estados */
-        .badge-paid {
-            background: #E5F9EA;
-            color: #128733;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .badge-paid svg {
+        .dropdown-arrow {
             width: 10px;
             height: 10px;
+            border-right: 2px solid var(--text-secondary);
+            border-bottom: 2px solid var(--text-secondary);
+            transform: rotate(45deg);
+            margin-top: -4px;
         }
 
-        .text-destructive {
-            color: var(--red-destructive);
-            font-weight: 600;
+        .pricing-section {
+            margin-bottom: 20px;
         }
 
-        /* --- Nota de Advertencia --- */
-        .fine-print {
+        .save-badge {
+            background-color: var(--green-badge);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .current-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .old-price {
+            font-size: 16px;
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .renewal-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .reminder-box {
+             background-color: var(--warning-bg);
+             color: var(--warning-text);
+             padding: 12px 16px;
+             border-radius: 8px;
+             margin-bottom: 20px;
+             font-size: 14px;
+             font-weight: 600;
+             display: flex;
+             align-items: center;
+             gap: 12px;
+             border: 1px solid var(--warning-border);
+        }
+
+        .bonus-box {
+            background-color: var(--bonus-bg);
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-primary);
             display: flex;
             gap: 12px;
-            background: rgba(255, 149, 0, 0.08);
-            border-radius: 12px;
-            padding: 14px 16px;
-            margin-bottom: 24px;
+            align-items: flex-start;
         }
 
-        .fine-print-icon {
-            color: var(--orange-warning);
+        .bonus-box svg {
+            flex-shrink: 0;
             width: 20px;
             height: 20px;
-            flex-shrink: 0;
+            fill: var(--text-secondary);
             margin-top: 2px;
         }
 
-        .fine-print-text {
-            font-size: 13px;
-            line-height: 1.4;
-            color: #5C4A2E; /* Tono oscuro para legibilidad */
+        .total-card {
+            background: #fff;
+            padding: 24px;
+            border-top: 1px solid #E4E5E7;
+            border-radius: 8px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+            /* To make it look like the bottom sheet in screenshot */
+            position: sticky;
+            bottom: 0;
+            margin-top: auto;
         }
 
-        .fine-print-text strong {
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .total-label {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .arrow-toggle {
+             cursor: pointer;
+             color: var(--text-primary);
+        }
+
+        .coupon-link {
             display: block;
-            color: #8C5600;
-            margin-bottom: 2px;
+            color: var(--purple-btn);
             font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 24px;
+            font-size: 16px;
         }
 
-        /* --- Botón de Acción Principal --- */
-        .btn-checkout {
+        .coupon-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-continue {
             width: 100%;
-            background-color: var(--text-primary); /* Negro puro estilo Apple Pay */
+            background-color: var(--purple-btn);
             color: white;
             border: none;
-            border-radius: 14px;
-            padding: 18px;
-            font-size: 17px;
-            font-weight: 600;
+            border-radius: 4px;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
+            transition: background-color 0.2s, transform 0.1s;
         }
 
-        .btn-checkout:hover {
+        .btn-continue:hover {
+            background-color: var(--purple-btn-hover);
+        }
+
+        .btn-continue:active {
             transform: scale(0.98);
-            opacity: 0.9;
         }
 
-        .btn-checkout:active {
-            transform: scale(0.96);
-        }
-
-        .btn-checkout svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
+        /* Generic Logo SVG */
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            color: var(--text-primary);
         }
     </style>
 </head>
 <body>
 
-    <div class="checkout-modal">
-        
-        <div class="merchant-header">
-            <div class="merchant-avatar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 4h5v16H4V4zm11 0h5v16h-5V4zM10 8h4v8h-4V8z"/>
+                </svg>
+                HOSTINGER
             </div>
-            <div class="merchant-name">Integración WooCommerce</div>
-            <div class="invoice-ref">Liquidación #INV-88942</div>
+        </header>
+
+        <h1>Tu carrito</h1>
+
+        <div class="card">
+            <div class="product-title">Integración WooCommerce</div>
+
+            <span class="period-label">Periodo</span>
+            <div class="dropdown">
+                <span class="dropdown-text">Pago Único - 12 meses</span>
+                <div class="dropdown-arrow"></div>
+            </div>
+
+            <div class="pricing-section">
+                <span class="save-badge">AHORRA $ 480.000</span>
+                <div class="price-row">
+                    <span class="current-price">$ 1.329.000</span>
+                    <span class="old-price">$ 1.809.000</span>
+                </div>
+                <div class="renewal-text">
+                    Renueva a precio regular después de un año. Cancela cuando quieras.
+                </div>
+            </div>
+
+            <div class="reminder-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                ¡Oferta válida hasta hoy 00:00!
+            </div>
+
+            <div class="bonus-box">
+                <span>¡Genial! Obtienes soporte prioritario GRATIS y configuración inicial con este pedido.</span>
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/>
+                </svg>
+            </div>
         </div>
 
-        <div class="amount-display">
-            <div class="amount-value"><span class="amount-currency">$</span>1.329.000</div>
-            <div class="amount-label">Saldo total a pagar</div>
-        </div>
+        <div class="total-card">
+            <div class="total-row">
+                <span class="total-label">Total: $ 1.329.000</span>
+                <svg class="arrow-toggle" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+            </div>
 
-        <div class="receipt-section">
-            <div class="line-item">
-                <span class="item-label">Inscripción / Solicitud</span>
-                <span class="item-value badge-paid">
-                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"/></svg>
-                    Abonado ($239.460)
-                </span>
-            </div>
-            <div class="line-item">
-                <span class="item-label">Módulos habilitados</span>
-                <span class="item-value">Bold, Mercado Pago, Facturación</span>
-            </div>
-            <div class="line-item">
-                <span class="item-label">Fecha límite</span>
-                <span class="item-value text-destructive">23 Feb, 2026</span>
-            </div>
-        </div>
+            <a href="#" class="coupon-link">¿Tienes un código de cupón?</a>
 
-        <div class="fine-print">
-            <svg class="fine-print-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-            <div class="fine-print-text">
-                <strong>Riesgo de cancelación</strong>
-                Si este saldo no es liquidado antes de la fecha límite, el sistema anulará el proceso y será necesario abonar nuevamente la inscripción inicial.
-            </div>
+            <button class="btn-continue">Continuar</button>
         </div>
-
-        <button class="btn-checkout">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-            Pagar $1.329.000 de forma segura
-        </button>
 
     </div>
 
